@@ -1,0 +1,4 @@
+{
+  "extends": "@tycheg/reasonr-vite/tsconfig.json",
+  "include": ["primitives"]
+}

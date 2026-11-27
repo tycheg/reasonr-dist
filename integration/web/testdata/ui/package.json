@@ -1,0 +1,23 @@
+{
+  "name": "reasonr-dist-testdata-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A platform's own UI build for the distribution's end-to-end test (TestPlatformUI): the standard catalog and an own Tag on the taxi model; the tools are reasonr-ui",
+  "type": "module",
+  "scripts": {
+    "test": "reasonr-ui test",
+    "build": "reasonr-ui build",
+    "types": "reasonr-ui types --model \"$REASONR_TAXI\"",
+    "typecheck": "reasonr-ui typecheck"
+  },
+  "dependencies": {
+    "@tycheg/reasonr-runtime": "^0.1.0",
+    "@tycheg/reasonr-std-ui": "^0.1.0",
+    "antd": "^6.7.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tycheg/reasonr-vite": "^0.1.0"
+  }
+}

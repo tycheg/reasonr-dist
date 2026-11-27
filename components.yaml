@@ -1,0 +1,19 @@
+# The manifest of the standard reasonrd (plan 0022): the engine, the
+# contract of plugins and the official plugins. cmd/reasonrd/main.go is
+# generated from it (make main; make check compares it):
+#
+#   reasonr-build -f components.yaml --main cmd/reasonrd/main.go
+#
+# The versions are the released ones, the same as in go.mod.
+module: github.com/tycheg/reasonr-dist
+binary: reasonrd
+engine: github.com/tycheg/reasonr-engine v0.1.1
+port: github.com/tycheg/reasonr-engine/port v0.1.0
+plugins:
+  - github.com/tycheg/reasonr-stateless/src v0.1.0
+  - github.com/tycheg/reasonr-postgres/src v0.1.0
+  - github.com/tycheg/reasonr-mongodb/src v0.1.0
+  - github.com/tycheg/reasonr-kafka/src v0.1.0
+  - github.com/tycheg/reasonr-vault/src v0.1.0
+  - github.com/tycheg/reasonr-web/bundle/src v0.1.0
+  - github.com/tycheg/reasonr-web/driver/src v0.1.0

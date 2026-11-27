@@ -1,0 +1,52 @@
+# An example engine.yaml for local development: everything in process memory.
+# REASONR_MASTER_KEY=$(openssl rand -base64 32) reasonrd --config engine/cmd/reasonrd/engine.example.yaml --model examples/taxi/model/src
+engine: stateless
+
+stores:
+  main: { type: memory }
+  audit: { type: memory }         # the forget journal; a separate database in production
+
+state: main
+projections:
+  default: main                  # a projection in another store is asynchronous
+# events: audit                  # the event store
+# bus: { type: log, notifications: true }  # the bus: every event from the event store; kafka in production
+# (kafka: create_topics: { partitions: 12, replication: 3 } — reasonrd migrate creates the topics; the list is reasonrd topics)
+# integrations: { default: { type: fake } } # only with --test: the *.fake.rr fakes run the requests (C0010)
+
+notifications:
+  hub: { type: memory }          # one process; postgres between instances
+  delivery: [websocket, longpoll]
+
+ingress:
+  - type: http
+    listen: ":8080"
+    codec: json
+    log: { requests: true }
+    ui:                          # the model's apps: the API /app/… and the runtime /ui/… (RFC §31.4)
+      # dir: ./src/ui/dist       # an own runtime build (@tycheg/reasonr-vite); without dir — the built-in one
+      auth: { oidc: { issuer: https://idp.example.com, client_id: taxi-web, scopes: [openid, profile] } }
+
+auth:
+  - type: jwt
+    secret_env: REASONR_JWT_SECRET # HS256; public_key: key.pem or jwks: https://idp/.well-known/jwks.json
+    tenant: { claim: tid, default: default }
+    actor:  { claim: sub, type: { claim: actor_type } }
+    roles:  { claim: roles }
+  - type: keys                   # external system keys: Authorization: ApiKey <key>
+    keys:
+      - { key_env: REASONR_MATCHING_KEY, roles: [matching] }
+
+tenants:                         # data tenant → extension (without extension — the base model)
+  default: {}
+  acme: { extension: acme }
+
+telemetry:
+  logs:    { format: text, level: info }
+  metrics: { type: prometheus }  # /metrics on HTTP; listen: ":9100" — a separate port
+
+crypto:                          # personal data (personal in the model)
+  kms: { type: local, key_env: REASONR_MASTER_KEY } # the master key: 32 bytes, base64; vault in production
+  forget_log: audit              # who was forgotten: reasonrd pii replay after restoring from a backup
+
+limits: { retries: 16, consistency_wait: 2s, idempotency_ttl: 24h }

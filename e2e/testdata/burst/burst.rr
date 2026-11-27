@@ -1,0 +1,31 @@
+# The model of the external request delivery measurement (TestLoadRequests):
+# a command sends a batch of requests to the system Fast and, optionally, a
+# request to the system Slow for each.
+
+role admin
+role fast
+role slow
+
+external(fast) Fast
+  request ping(n int)
+
+external(slow) Slow
+  request ping(n int)
+
+aggregate Batch
+  id uuid
+  sent int
+
+  command(admin) Send(ns list<int>, alsoSlow bool)
+    for n in ns
+      Fast.ping(n: n)
+      if alsoSlow
+        Slow.ping(n: n)
+    batchSent()
+
+  ## The model needs no answers of the systems: the commands are only for their roles.
+  command(fast, slow) Ack()
+    return
+
+  event batchSent()
+    sent = sent + 1
