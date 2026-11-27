@@ -8,7 +8,7 @@ require (
 	github.com/twmb/franz-go v1.18.1
 	github.com/twmb/franz-go/pkg/kmsg v1.9.0
 	github.com/tycheg/reasonr-compiler v0.1.0
-	github.com/tycheg/reasonr-engine v0.1.1
+	github.com/tycheg/reasonr-engine v0.1.2
 	github.com/tycheg/reasonr-engine/port v0.1.0
 	github.com/tycheg/reasonr-kafka v0.1.0
 	github.com/tycheg/reasonr-mongodb v0.1.0

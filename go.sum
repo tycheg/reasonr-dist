@@ -36,8 +36,8 @@ github.com/twmb/franz-go/pkg/kmsg v1.9.0 h1:JojYUph2TKAau6SBtErXpXGC7E3gg4vGZMv9
 github.com/twmb/franz-go/pkg/kmsg v1.9.0/go.mod h1:CMbfazviCyY6HM0SXuG5t9vOwYDHRCSrJJyBAe5paqg=
 github.com/tycheg/reasonr-compiler v0.1.0 h1:/2bbuQmRP+tknm2PfK2QQqY0dRRT0ql9x40HFMZ6OcI=
 github.com/tycheg/reasonr-compiler v0.1.0/go.mod h1:f89oP2u0gdDTdomQTXm+WFXKLsnL89dMUmciRpFTTL0=
-github.com/tycheg/reasonr-engine v0.1.1 h1:+KTRyTPGZB9G+6JSin15Nxi3J7Eaeg1rTeKK4YmRgIc=
-github.com/tycheg/reasonr-engine v0.1.1/go.mod h1:TFscKryJaqYPmu+u4BeozsCH6yd5o/i9yRmzKG/CT5M=
+github.com/tycheg/reasonr-engine v0.1.2 h1:y7nds6ofIXIhhCZhU3nuZ6fH9V5cOa3FF2qNzYvWP/w=
+github.com/tycheg/reasonr-engine v0.1.2/go.mod h1:TFscKryJaqYPmu+u4BeozsCH6yd5o/i9yRmzKG/CT5M=
 github.com/tycheg/reasonr-engine/port v0.1.0 h1:CrGGZO4Q94cSICnTJljQ5GSKE2ouyu6lZRpy9XncNvE=
 github.com/tycheg/reasonr-engine/port v0.1.0/go.mod h1:PB/8ajFBwWdSB1cfgmtzpKEYr6C7Hlzc7AFJ4jOEAa8=
 github.com/tycheg/reasonr-kafka v0.1.0 h1:7sFF5RQMMODfxctnk33HxkEQZt2Vm1fUZhMHUuyK3UA=
