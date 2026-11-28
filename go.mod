@@ -7,16 +7,16 @@ require (
 	github.com/mxschmitt/playwright-go v0.6401.0
 	github.com/twmb/franz-go v1.22.3
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2
-	github.com/tycheg/reasonr-compiler v0.1.0
-	github.com/tycheg/reasonr-engine v0.1.2
-	github.com/tycheg/reasonr-engine/port v0.1.0
-	github.com/tycheg/reasonr-kafka v0.1.0
-	github.com/tycheg/reasonr-mongodb v0.1.0
-	github.com/tycheg/reasonr-postgres v0.1.0
-	github.com/tycheg/reasonr-stateless v0.1.0
-	github.com/tycheg/reasonr-vault v0.1.0
-	github.com/tycheg/reasonr-web/bundle v0.1.0
-	github.com/tycheg/reasonr-web/driver v0.1.0
+	github.com/tycheg/reasonr-compiler v0.2.0
+	github.com/tycheg/reasonr-engine v0.2.0
+	github.com/tycheg/reasonr-engine/port v0.2.0
+	github.com/tycheg/reasonr-kafka v0.2.0
+	github.com/tycheg/reasonr-mongodb v0.2.0
+	github.com/tycheg/reasonr-postgres v0.2.0
+	github.com/tycheg/reasonr-stateless v0.2.0
+	github.com/tycheg/reasonr-vault v0.2.0
+	github.com/tycheg/reasonr-web/bundle v0.2.0
+	github.com/tycheg/reasonr-web/driver v0.2.0
 	go.mongodb.org/mongo-driver/v2 v2.10.1
 )
 
