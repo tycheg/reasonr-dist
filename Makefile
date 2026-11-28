@@ -18,11 +18,11 @@ OS = $$($(GO) env GOOS)
 ARCH = $$($(GO) env GOARCH)
 IMAGE ?= ghcr.io/tycheg/reasonrd
 
-.PHONY: all check modules main main-check ui fmt-check vet lint test test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
+.PHONY: all check modules main main-check install-check ui fmt-check vet lint test test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
 
 all: check
 
-check: fmt-check vet lint main-check test
+check: fmt-check vet lint main-check install-check test
 
 modules:
 	$(GO) build -o bin/reasonr github.com/tycheg/reasonr-compiler/cmd/reasonr
@@ -34,6 +34,12 @@ main-check:
 
 main:
 	$(GO) run github.com/tycheg/reasonr-engine/cmd/reasonr-build -f components.yaml --main cmd/reasonrd/main.go
+
+# go install github.com/tycheg/reasonr-dist/cmd/reasonrd@vX.Y.Z refuses a
+# module whose go.mod replaces or excludes modules: versions are pinned by
+# requirements.
+install-check:
+	@if grep -qE '^[[:space:]]*(replace|exclude)\b' go.mod; then echo "go.mod: replace and exclude break go install of reasonrd"; exit 1; fi
 
 # The packages of the platform UI build of TestPlatformUI (from npm).
 ui:
