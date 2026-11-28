@@ -7,7 +7,7 @@
 # The versions are the released ones, the same as in go.mod.
 module: github.com/tycheg/reasonr-dist
 binary: reasonrd
-engine: github.com/tycheg/reasonr-engine v0.2.0
+engine: github.com/tycheg/reasonr-engine v0.2.1
 port: github.com/tycheg/reasonr-engine/port v0.2.0
 plugins:
   - github.com/tycheg/reasonr-stateless/src v0.2.0
