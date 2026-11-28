@@ -36,3 +36,9 @@ require (
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 )
+
+// lz4 v4.1.32 and later do not assemble on amd64 in a binary plugin ("when
+// dynamic linking, R15 is clobbered"): a plugin links the packages of the
+// host with -buildmode=plugin, so reasonrd stays on the last version that does
+// (make smoke checks it).
+replace github.com/pierrec/lz4/v4 => github.com/pierrec/lz4/v4 v4.1.31
