@@ -38,8 +38,8 @@ github.com/tycheg/reasonr-engine v0.2.1 h1:TFUqtR4QgqHpFQ/xSoNE3q0vgeQhon3BLITNd
 github.com/tycheg/reasonr-engine v0.2.1/go.mod h1:V4K2M6mPvu0QRw+6CaeV0LhJ5++6FHjHH7/YVWBWEew=
 github.com/tycheg/reasonr-engine/port v0.2.0 h1:4XTzP5LIA0jOAJl89cEoL/S8GJ06aHRmUFRoNJXzDsw=
 github.com/tycheg/reasonr-engine/port v0.2.0/go.mod h1:LbU8trZFkH6F0m/zZBUgUDNO6j1eSypL4MdGeE+WNLQ=
-github.com/tycheg/reasonr-kafka v0.2.1-0.20261128195340-fcadfc389e1e h1:73fKAaWdJknvEx4HGr0E4Y+AllFF36xX0uyg8c+EhtE=
-github.com/tycheg/reasonr-kafka v0.2.1-0.20261128195340-fcadfc389e1e/go.mod h1:g5RWoBgPkXeiUN4wYAAxfC4SJFl0O5YD0IPKB1sdPK0=
+github.com/tycheg/reasonr-kafka v0.2.1 h1:nPJCaFIEXTiUNQ8e/mAlC7GPObEBw/CtgAgoUOwpwmk=
+github.com/tycheg/reasonr-kafka v0.2.1/go.mod h1:g5RWoBgPkXeiUN4wYAAxfC4SJFl0O5YD0IPKB1sdPK0=
 github.com/tycheg/reasonr-mongodb v0.2.0 h1:BCyOrdSs96MuDw7jW+iu2ZcyXZ2UTwoEd+DxGrjTcZM=
 github.com/tycheg/reasonr-mongodb v0.2.0/go.mod h1:EaW4Wv/doZNyWTPuh/bPy5M9uDMP8XH2xSI2myuJEQ0=
 github.com/tycheg/reasonr-postgres v0.2.0 h1:ylmR814UBn+t95jOL1JGG4/jzEvBXCRjCJKwEuyiQCQ=

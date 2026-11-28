@@ -13,7 +13,7 @@ plugins:
   - github.com/tycheg/reasonr-stateless/src v0.2.0
   - github.com/tycheg/reasonr-postgres/src v0.2.0
   - github.com/tycheg/reasonr-mongodb/src v0.2.0
-  - github.com/tycheg/reasonr-kafka/src v0.2.0
+  - github.com/tycheg/reasonr-kafka/src v0.2.1
   - github.com/tycheg/reasonr-vault/src v0.2.0
   - github.com/tycheg/reasonr-web/bundle/src v0.2.0
   - github.com/tycheg/reasonr-web/driver/src v0.2.0

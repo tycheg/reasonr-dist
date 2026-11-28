@@ -10,7 +10,7 @@ require (
 	github.com/tycheg/reasonr-compiler v0.2.0
 	github.com/tycheg/reasonr-engine v0.2.1
 	github.com/tycheg/reasonr-engine/port v0.2.0
-	github.com/tycheg/reasonr-kafka v0.2.1-0.20261128195340-fcadfc389e1e
+	github.com/tycheg/reasonr-kafka v0.2.1
 	github.com/tycheg/reasonr-mongodb v0.2.0
 	github.com/tycheg/reasonr-postgres v0.2.0
 	github.com/tycheg/reasonr-stateless v0.2.0
