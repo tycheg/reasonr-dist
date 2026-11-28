@@ -11,8 +11,14 @@ GO ?= go
 # the browser tests need Chromium (reasonrd web install) and make ui.
 COMPILER = $$($(GO) list -m -f '{{.Dir}}' github.com/tycheg/reasonr-compiler)
 UI = integration/web/testdata/ui
+# The official build (plan 0024): the archive name, the platform of the Go
+# command, the image.
+VERSION ?= dev
+OS = $$($(GO) env GOOS)
+ARCH = $$($(GO) env GOARCH)
+IMAGE ?= ghcr.io/tycheg/reasonrd
 
-.PHONY: all check modules main main-check ui fmt-check vet lint test test-race install pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
+.PHONY: all check modules main main-check ui fmt-check vet lint test test-race install release smoke image pg-up pg-down mongo-up mongo-down kafka-up kafka-down vault-up vault-down
 
 all: check
 
@@ -51,14 +57,31 @@ test-race: modules
 install:
 	$(GO) install ./cmd/reasonrd
 
+# The official build of reasonrd for the platform of the Go command: the Go
+# of go.mod, -trimpath and cgo — a binary plugin built for it with
+# reasonr-build --host loads (plan 0024) — and its archive with the license.
+release:
+	CGO_ENABLED=1 $(GO) build -trimpath -o bin/reasonrd ./cmd/reasonrd
+	tar -czf bin/reasonrd_$(VERSION)_$(OS)_$(ARCH).tar.gz -C bin reasonrd -C .. LICENSE README.md
+
+# The release check: the plugin of smoke/ built for bin/reasonrd loads into it.
+smoke:
+	$(GO) run github.com/tycheg/reasonr-engine/cmd/reasonr-build -f smoke/plugin.yaml --host bin/reasonrd -o bin/smoke.so
+	bin/reasonrd plugin-smoke --plugin bin/smoke.so
+
+# The image of the linux build bin/reasonrd (make release on linux).
+image:
+	rm -rf bin/image && mkdir -p bin/image/linux-$(ARCH) && cp bin/reasonrd bin/image/linux-$(ARCH)/
+	docker build -t $(IMAGE):$(VERSION) -f Dockerfile bin/image
+
 pg-up:
-	docker run -d --name reasonr-pg -e POSTGRES_USER=reasonr -e POSTGRES_PASSWORD=reasonr -e POSTGRES_DB=reasonr -p 55432:5432 postgres:17
+	docker run -d --name reasonr-pg -e POSTGRES_USER=reasonr -e POSTGRES_PASSWORD=reasonr -e POSTGRES_DB=reasonr -p 55432:5432 postgres:19
 
 pg-down:
 	docker rm -f reasonr-pg
 
 mongo-up:
-	docker run -d --name reasonr-mongo -p 27018:27017 mongo:7 --replSet rs0 --bind_ip_all
+	docker run -d --name reasonr-mongo -p 27018:27017 mongo:9.0 --replSet rs0 --bind_ip_all
 	until docker exec reasonr-mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' >/dev/null 2>&1; do sleep 1; done
 	docker exec reasonr-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"localhost:27017"}]})'
 
@@ -75,7 +98,7 @@ kafka-up:
 		-e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 \
 		-e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 \
 		-e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 -e KAFKA_AUTO_CREATE_TOPICS_ENABLE=false \
-		apache/kafka:3.9.1
+		apache/kafka:4.4.0
 	# The readiness probe runs inside the container: the host listener
 	# advertises localhost:19092, which exists only outside, so it uses INTERNAL.
 	until docker exec reasonr-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:29092 --list >/dev/null 2>&1; do sleep 1; done
@@ -84,7 +107,7 @@ kafka-down:
 	docker rm -f reasonr-kafka
 
 vault-up:
-	docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:1.17 server -dev
+	docker run -d --name reasonr-vault -p 18200:8200 -e VAULT_DEV_ROOT_TOKEN_ID=root -e SKIP_SETCAP=true hashicorp/vault:2.2 server -dev
 	until curl -sf http://localhost:18200/v1/sys/health >/dev/null; do sleep 1; done
 
 vault-down:

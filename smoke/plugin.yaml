@@ -1,0 +1,8 @@
+# The binary plugin of the release check (make smoke): built for bin/reasonrd
+# with reasonr-build --host.
+module: reasonr.local/smoke-plugin
+binary: smoke.so
+plugins:
+  - reasonr.local/smoke v0.0.0
+replace:
+  reasonr.local/smoke: .

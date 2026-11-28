@@ -1,0 +1,90 @@
+# The official builds of reasonrd (plan 0024, decisions 5 and 7): on a tag
+# vX.Y.Z, reasonrd for linux/amd64, linux/arm64 and darwin/arm64 with the
+# Go of go.mod, -trimpath and cgo; each loads a binary plugin built for it
+# (make smoke) before it is published. The archives and SHA256SUMS go to
+# the GitHub release of the tag, the linux builds to the image
+# ghcr.io/tycheg/reasonrd:X.Y.Z (and :latest).
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  linux:
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    # Debian 12 (glibc 2.36): the binary runs on it and on newer systems.
+    container: golang:1.27.4-bookworm
+    steps:
+      - uses: actions/checkout@v7
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: reasonrd
+        run: make release VERSION="${GITHUB_REF_NAME#v}"
+      - name: a binary plugin built for it loads
+        run: make smoke
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-${{ matrix.arch }}
+          path: |
+            bin/reasonrd
+            bin/reasonrd_*.tar.gz
+
+  darwin:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: go.sum
+      - name: reasonrd
+        run: make release VERSION="${GITHUB_REF_NAME#v}"
+      - name: a binary plugin built for it loads
+        run: make smoke
+      - uses: actions/upload-artifact@v7
+        with:
+          name: darwin-arm64
+          path: bin/reasonrd_*.tar.gz
+
+  publish:
+    needs: [linux, darwin]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: bin
+      - name: the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd bin
+          cp */reasonrd_*.tar.gz .
+          sha256sum reasonrd_*.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --verify-tag \
+            --notes "reasonrd ${GITHUB_REF_NAME}: linux/amd64, linux/arm64 (glibc 2.36+), darwin/arm64; image ghcr.io/tycheg/reasonrd:${GITHUB_REF_NAME#v}. Binary plugins: https://github.com/tycheg/reasonr-engine#binary-plugins" \
+            reasonrd_*.tar.gz SHA256SUMS
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: the image
+        run: |
+          chmod +x bin/linux-*/reasonrd
+          version="${GITHUB_REF_NAME#v}"
+          docker buildx build --platform linux/amd64,linux/arm64 -f Dockerfile \
+            --label org.opencontainers.image.source=https://github.com/tycheg/reasonr-dist \
+            --label org.opencontainers.image.licenses=Apache-2.0 \
+            -t "ghcr.io/tycheg/reasonrd:$version" -t ghcr.io/tycheg/reasonrd:latest --push bin

@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:17
+        image: postgres:19
         env:
           POSTGRES_USER: reasonr
           POSTGRES_PASSWORD: reasonr
@@ -28,10 +28,10 @@ jobs:
       REASONR_TEST_KAFKA: localhost:19092
       REASONR_TEST_VAULT: http://localhost:18200
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version: "1.27.4"
           cache-dependency-path: go.sum
       - name: mongodb (replica set), kafka (KRaft, one node), vault (development mode)
         run: make mongo-up kafka-up vault-up
@@ -45,21 +45,23 @@ jobs:
           PATH="$(go env GOPATH)/bin:$PATH" make lint
       - name: main.go matches the manifest
         run: make main-check
+      - name: the official build, and a binary plugin built for it loads
+        run: make release smoke
       - name: test
         run: make test-race
 
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: "26.13.1"
           cache: npm
           cache-dependency-path: integration/web/testdata/ui/package-lock.json
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
-          go-version: stable
+          go-version: "1.27.4"
           cache-dependency-path: go.sum
       - name: Chromium for tests through the UI
         run: |

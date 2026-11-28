@@ -1,0 +1,5 @@
+module reasonr.local/smoke
+
+go 1.27.4
+
+require github.com/tycheg/reasonr-engine/port v0.1.0
