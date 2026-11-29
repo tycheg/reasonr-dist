@@ -18,7 +18,7 @@ import (
 
 const itemV1 = "role admin\n\naggregate Item\n  id string\n  code string\n  qty int\n\n  command(admin) Put(itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string, itemQty int)\n    code = itemCode\n    qty = itemQty\n"
 
-const itemV2 = "role admin\n\naggregate Item\n  id string\n  sku string was code\n  qty int\n  note string = \"—\"\n\n  index bySku(sku) unique skuTaken\n  index byQty(qty)\n\n  command(admin) Put(itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string, itemQty int)\n    sku = itemCode\n    qty = itemQty\n\n  error skuTaken(sku string)\n"
+const itemV2 = "role admin\n\naggregate Item\n  id string\n  @was(code) sku string\n  qty int\n  note string = \"—\"\n\n  @unique(skuTaken)\n  index bySku(sku)\n  index byQty(qty)\n\n  command(admin) Put(itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string, itemQty int)\n    sku = itemCode\n    qty = itemQty\n\n  error skuTaken(sku string)\n"
 
 func compile(t *testing.T, src string) *reasonr.Model {
 	dir := t.TempDir()
@@ -97,9 +97,9 @@ func TestMigrations(t *testing.T) {
 
 // A personal field without an index, then an index on it: the blind field
 // is built from the decrypted values (RFC §20).
-const clientV1 = "role admin\n\nactor Item\n  id string\n  code string? personal\n  qty int\n\n  command(admin) Put(itemCode string personal, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string? personal, itemQty int)\n    code = itemCode\n    qty = itemQty\n"
+const clientV1 = "role admin\n\nactor Item\n  id string\n  @personal code string?\n  qty int\n\n  command(admin) Put(@personal itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(@personal itemCode string?, itemQty int)\n    code = itemCode\n    qty = itemQty\n"
 
-const clientV2 = "role admin\n\nactor Item\n  id string\n  code string? personal\n  qty int\n\n  index byCode(code) unique codeTaken\n\n  command(admin) Put(itemCode string personal, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(itemCode string? personal, itemQty int)\n    code = itemCode\n    qty = itemQty\n\n  error codeTaken\n"
+const clientV2 = "role admin\n\nactor Item\n  id string\n  @personal code string?\n  qty int\n\n  @unique(codeTaken)\n  index byCode(code)\n\n  command(admin) Put(@personal itemCode string, itemQty int)\n    put(itemCode: itemCode, itemQty: itemQty)\n\n  event put(@personal itemCode string?, itemQty int)\n    code = itemCode\n    qty = itemQty\n\n  error codeTaken\n"
 
 func TestMigrationsBlind(t *testing.T) {
 	ctx := context.Background()
@@ -137,12 +137,13 @@ actor Item
   FIELD
   qty int
 
-  index byCode(NAME) unique codeTaken
+  @unique(codeTaken)
+  index byCode(NAME)
 
-  command(admin) Put(itemCode string PERSONAL, itemQty int)
+  command(admin) Put(PERSONAL itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 FORGET
-  event put(itemCode string? PERSONAL, itemQty int)
+  event put(PERSONAL itemCode string?, itemQty int)
     NAME = itemCode
     qty = itemQty
 
@@ -153,7 +154,7 @@ FORGET
 
 const forgetCmd = `
   command(admin) Forget()
-    forget id
+    forget(id)
     forgotten()
 `
 
@@ -162,7 +163,7 @@ func codeVersion(t *testing.T, field, name string, personal bool) *reasonr.Model
 	src = strings.ReplaceAll(src, "NAME", name)
 	p, f := "", ""
 	if personal {
-		p, f = "personal", forgetCmd
+		p, f = "@personal", forgetCmd
 	}
 	src = strings.ReplaceAll(strings.ReplaceAll(src, "PERSONAL", p), "FORGET", f)
 	return compile(t, src)
@@ -213,7 +214,7 @@ func TestMigrationsPersonal(t *testing.T) {
 	}
 
 	// The field became personal: the values are encrypted, the key is blind.
-	v2 := codeVersion(t, "code string? personal", "code", true)
+	v2 := codeVersion(t, "@personal code string?", "code", true)
 	s2, k2 := itemStore(t, base, v2)
 	if n := count(bson.D{{Key: "state", Value: bson.D{{Key: "$regex", Value: "-1"}}}}); n != 0 || count(sealed) != 3 {
 		t.Errorf("plain text after encryption: %d documents, %d with ciphertexts", n, count(sealed))
@@ -235,7 +236,7 @@ func TestMigrationsPersonal(t *testing.T) {
 	res.Release()
 
 	// The field is renamed: the ciphertext is re-encrypted under the new name.
-	v3 := codeVersion(t, "sku string? personal was code", "sku", true)
+	v3 := codeVersion(t, "@personal @was(code) sku string?", "sku", true)
 	s3, _ := itemStore(t, base, v3)
 	if load(s3, v3, "b", "sku") != "B-1" {
 		t.Error("the value after the rename")
@@ -246,7 +247,7 @@ func TestMigrationsPersonal(t *testing.T) {
 
 	// The field stopped being personal: the values are decrypted, the
 	// forgotten one is none, the key is plain.
-	v4 := codeVersion(t, "sku string? was code", "sku", false)
+	v4 := codeVersion(t, "@was(code) sku string?", "sku", false)
 	s4, k4 := itemStore(t, base, v4)
 	if n := count(sealed); n != 0 {
 		t.Errorf("ciphertexts after decryption: %d documents", n)

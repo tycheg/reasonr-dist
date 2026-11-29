@@ -18,18 +18,19 @@ const piiModel = `role admin
 
 actor Person
   id uuid
-  phone string? personal
+  @personal phone string?
 
-  index byPhone(phone) unique phoneTaken
+  @unique(phoneTaken)
+  index byPhone(phone)
 
-  command(admin) Register(newPhone string personal)
+  command(admin) Register(@personal newPhone string)
     registered(newPhone: newPhone)
 
   command(admin) Forget()
-    forget id
+    forget(id)
     forgotten()
 
-  event registered(newPhone string? personal)
+  event registered(@personal newPhone string?)
     phone = newPhone
 
   event forgotten()

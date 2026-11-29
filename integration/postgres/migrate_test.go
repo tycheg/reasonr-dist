@@ -39,11 +39,12 @@ const itemV2 = `role admin
 
 aggregate Item
   id string
-  sku string was code
+  @was(code) sku string
   qty int
   note string = "—"
 
-  index bySku(sku) unique skuTaken
+  @unique(skuTaken)
+  index bySku(sku)
   index byQty(qty)
 
   command(admin) Put(itemCode string, itemQty int)
@@ -150,13 +151,13 @@ const clientV1 = `role admin
 
 actor Item
   id string
-  code string? personal
+  @personal code string?
   qty int
 
-  command(admin) Put(itemCode string personal, itemQty int)
+  command(admin) Put(@personal itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 
-  event put(itemCode string? personal, itemQty int)
+  event put(@personal itemCode string?, itemQty int)
     code = itemCode
     qty = itemQty
 `
@@ -165,15 +166,16 @@ const clientV2 = `role admin
 
 actor Item
   id string
-  code string? personal
+  @personal code string?
   qty int
 
-  index byCode(code) unique codeTaken
+  @unique(codeTaken)
+  index byCode(code)
 
-  command(admin) Put(itemCode string personal, itemQty int)
+  command(admin) Put(@personal itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 
-  event put(itemCode string? personal, itemQty int)
+  event put(@personal itemCode string?, itemQty int)
     code = itemCode
     qty = itemQty
 
@@ -215,12 +217,13 @@ actor Item
   FIELD
   qty int
 
-  index byCode(NAME) unique codeTaken
+  @unique(codeTaken)
+  index byCode(NAME)
 
-  command(admin) Put(itemCode string PERSONAL, itemQty int)
+  command(admin) Put(PERSONAL itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 FORGET
-  event put(itemCode string? PERSONAL, itemQty int)
+  event put(PERSONAL itemCode string?, itemQty int)
     NAME = itemCode
     qty = itemQty
 
@@ -231,7 +234,7 @@ FORGET
 
 const forgetCmd = `
   command(admin) Forget()
-    forget id
+    forget(id)
     forgotten()
 `
 
@@ -240,7 +243,7 @@ func codeVersion(t *testing.T, field, name string, personal bool) *reasonr.Model
 	src = strings.ReplaceAll(src, "NAME", name)
 	p, f := "", ""
 	if personal {
-		p, f = "personal", forgetCmd
+		p, f = "@personal", forgetCmd
 	}
 	src = strings.ReplaceAll(strings.ReplaceAll(src, "PERSONAL", p), "FORGET", f)
 	return compile(t, src)
@@ -291,7 +294,7 @@ func TestMigrationsPersonal(t *testing.T) {
 
 	// The field became personal: the values are encrypted, a blind column
 	// replaces the plain one, search and uniqueness use it.
-	v2 := codeVersion(t, "code string? personal", "code", true)
+	v2 := codeVersion(t, "@personal code string?", "code", true)
 	s2, k2 := itemStore(t, pool, v2)
 	if got := query("select count(*)::text from e_item where state::text like '%-1%' or sealed is null"); got != "0" {
 		t.Errorf("plain text after encryption: %s rows", got)
@@ -320,7 +323,7 @@ func TestMigrationsPersonal(t *testing.T) {
 
 	// The field is renamed: the ciphertext under the previous name is read
 	// and re-encrypted under the new one.
-	v3 := codeVersion(t, "sku string? personal was code", "sku", true)
+	v3 := codeVersion(t, "@personal @was(code) sku string?", "sku", true)
 	s3, _ := itemStore(t, pool, v3)
 	if load(s3, v3, "b", "sku") != "B-1" {
 		t.Error("the value after the rename")
@@ -338,7 +341,7 @@ func TestMigrationsPersonal(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer fresh.Close()
-	v4 := codeVersion(t, "sku string? was code", "sku", false)
+	v4 := codeVersion(t, "@was(code) sku string?", "sku", false)
 	s4, k4 := itemStore(t, fresh, v4)
 	if got := query("select count(*)::text from e_item where sealed is not null or cardinality(subjects) > 0"); got != "0" {
 		t.Errorf("ciphertexts after decryption: %s rows", got)

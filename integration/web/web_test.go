@@ -66,7 +66,7 @@ func TestTaxi(t *testing.T) {
 		t.Setenv("REASONR_MODULES", kindtest.Modules())
 		admin := filepath.Join(mut, "contexts", "Ordering", "admin.rr")
 		b, _ := os.ReadFile(admin)
-		bad := strings.Replace(string(b), `"Edit" if status == searching`, `"Edit" if status == assigned`, 1)
+		bad := strings.Replace(string(b), `label: "Edit", visible: status == searching`, `label: "Edit", visible: status == assigned`, 1)
 		if bad == string(b) {
 			t.Fatal("no condition of the Edit place in admin.rr")
 		}
