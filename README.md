@@ -5,7 +5,7 @@ The standard `reasonrd`: the [engine](https://github.com/tycheg/reasonr-engine) 
 The official builds (plan 0024) are on the [releases](https://github.com/tycheg/reasonr-dist/releases) — linux/amd64, linux/arm64 (glibc 2.36+) and darwin/arm64, with `SHA256SUMS` — and in the image `ghcr.io/tycheg/reasonrd`. They are built with cgo and `-trimpath` and load binary plugins (`plugins:` in `engine.yaml`, the [engine README](https://github.com/tycheg/reasonr-engine#binary-plugins)):
 
 ```bash
-v=0.2.2; a=reasonrd_${v}_$(go env GOOS)_$(go env GOARCH).tar.gz
+v=0.3.0; a=reasonrd_${v}_$(go env GOOS)_$(go env GOARCH).tar.gz
 curl -fsSLO https://github.com/tycheg/reasonr-dist/releases/download/v$v/$a
 curl -fsSL https://github.com/tycheg/reasonr-dist/releases/download/v$v/SHA256SUMS | grep " $a$" | shasum -a 256 -c -
 tar -xzf $a reasonrd

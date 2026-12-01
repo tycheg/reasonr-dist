@@ -5,7 +5,7 @@
 # workflow; make image — the one of its platform).
 # A plugin is added by COPY and plugins: in the configuration:
 #
-#   FROM ghcr.io/tycheg/reasonrd:0.2.2
+#   FROM ghcr.io/tycheg/reasonrd:0.3.0
 #   COPY acme-kind.so /opt/reasonr/plugins/
 FROM debian:trixie-slim
 ARG TARGETARCH
