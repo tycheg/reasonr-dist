@@ -11,8 +11,8 @@
     "typecheck": "reasonr-ui typecheck"
   },
   "dependencies": {
-    "@tycheg/reasonr-runtime": "^0.3.0",
-    "@tycheg/reasonr-std-ui": "^0.3.0",
+    "@tycheg/reasonr-runtime": "^0.3.1",
+    "@tycheg/reasonr-std-ui": "^0.3.1",
     "antd": "^6.7.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
