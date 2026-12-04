@@ -38,6 +38,8 @@ github.com/tycheg/reasonr-engine v0.5.0 h1:hfkgFNf1QSjL6/U/rCQzUhGciOnFYleDACzpF
 github.com/tycheg/reasonr-engine v0.5.0/go.mod h1:NFSBJDNvDzeJaDvtKpTFf1CEBIc4kvKIqUxG7gv5u0M=
 github.com/tycheg/reasonr-engine/port v0.3.0 h1:h9A6rRUxOQS2RBdjrHxxA4vvfM9vX/Le4+/00XtN/tQ=
 github.com/tycheg/reasonr-engine/port v0.3.0/go.mod h1:LbU8trZFkH6F0m/zZBUgUDNO6j1eSypL4MdGeE+WNLQ=
+github.com/tycheg/reasonr-h3 v0.1.0 h1:UrCdZ0G9Z9Kb1pFHMweCIXgFiFK1lSNu7qUlQsLvdm4=
+github.com/tycheg/reasonr-h3 v0.1.0/go.mod h1:G23nCH4ZxIm/ZWYrJ1aCUQlfhwGgffMup2vzeBBSFtc=
 github.com/tycheg/reasonr-kafka v0.3.0 h1:omT/9WmT74DcoRUPcwiBtFtlYW211mTLdVgZZuIh1eQ=
 github.com/tycheg/reasonr-kafka v0.3.0/go.mod h1:bmupCMrwIva/TTwrSp4F3yEKlcGDR+Cfjqtt4i/JDJ8=
 github.com/tycheg/reasonr-mongodb v0.3.0 h1:9oPjfztetuazAorAs0FeP3fNtW9Q+a1h0jdaw7XuR1k=
