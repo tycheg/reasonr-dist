@@ -7,16 +7,17 @@ require (
 	github.com/mxschmitt/playwright-go v0.6401.0
 	github.com/twmb/franz-go v1.22.1
 	github.com/twmb/franz-go/pkg/kmsg v1.15.2
-	github.com/tycheg/reasonr-compiler v0.5.0
-	github.com/tycheg/reasonr-engine v0.5.0
+	github.com/tycheg/reasonr-compiler v0.6.0
+	github.com/tycheg/reasonr-engine v0.6.0
 	github.com/tycheg/reasonr-engine/port v0.3.0
+	github.com/tycheg/reasonr-h3 v0.1.0
 	github.com/tycheg/reasonr-kafka v0.3.0
 	github.com/tycheg/reasonr-mongodb v0.3.0
 	github.com/tycheg/reasonr-postgres v0.3.0
 	github.com/tycheg/reasonr-stateless v0.3.0
 	github.com/tycheg/reasonr-vault v0.3.0
-	github.com/tycheg/reasonr-web/bundle v0.5.0
-	github.com/tycheg/reasonr-web/driver v0.5.0
+	github.com/tycheg/reasonr-web/bundle v0.6.0
+	github.com/tycheg/reasonr-web/driver v0.6.0
 	go.mongodb.org/mongo-driver/v2 v2.10.1
 )
 
@@ -28,7 +29,7 @@ require (
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/pierrec/lz4/v4 v4.1.31 // indirect
-	github.com/tycheg/reasonr-h3 v0.1.0 // indirect
+	github.com/uber/h3-go/v4 v4.6.0 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
