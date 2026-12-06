@@ -120,7 +120,7 @@ func TestPlatformUI(t *testing.T) {
 			t.Fatalf("GET %s: %d, not the build's %s\n%s", path, resp.StatusCode, filepath.Base(want), got)
 		}
 	}
-	out, errb, code := reasonrd(filepath.Join(bin, "reasonrd"), "test", "--driver", "web", "--url", url, "--timeout", "30s", "--coverage", "--format", "json", taxi)
+	out, errb, code := reasonrd(filepath.Join(bin, "reasonrd"), "test", "--driver", "web", "--url", url, "--timeout", "30s", "--coverage", "ui", "--format", "json", taxi)
 	var rep struct {
 		Models []struct {
 			Tenant         string

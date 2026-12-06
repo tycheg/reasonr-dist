@@ -42,7 +42,7 @@ func TestTaxi(t *testing.T) {
 	t.Run("model", func(t *testing.T) {
 		// 30 s per page element: the full make check loads the machine, and
 		// the demo and performance scenarios run many steps through the UI.
-		out, errb, code := reasonrd(bin, "test", "--driver", "api,web", "--timeout", "30s", "--coverage", "--format", "json", taxi)
+		out, errb, code := reasonrd(bin, "test", "--driver", "api,web", "--timeout", "30s", "--coverage", "ui", "--format", "json", taxi)
 		var rep struct {
 			Models []struct {
 				Tenant         string
