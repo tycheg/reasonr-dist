@@ -55,8 +55,8 @@ func TestPlatformUI(t *testing.T) {
 
 	// The build: the interfaces from the model, the check of the
 	// implementation against them, its tests, dist with the manifest.
-	types := filepath.Join(ui, "primitives", "reasonr-ui.ts")
-	os.Remove(types)
+	types := filepath.Join(ui, "types", "index.ts")
+	os.RemoveAll(filepath.Dir(types))
 	for _, script := range []string{"types", "typecheck", "test", "build"} {
 		cmd := exec.Command("npm", "run", "--silent", script)
 		cmd.Dir = ui
@@ -64,7 +64,7 @@ func TestPlatformUI(t *testing.T) {
 			t.Fatalf("npm run %s: %v\n%s", script, err, out)
 		}
 	}
-	if b, err := os.ReadFile(types); err != nil || !bytes.Contains(b, []byte("export interface TagProps<E>")) {
+	if b, err := os.ReadFile(types); err != nil || !bytes.Contains(b, []byte("export interface TagProps<E extends string>")) {
 		t.Fatalf("reasonr-ui types: %v\n%s", err, b)
 	}
 	dist := filepath.Join(ui, "dist")

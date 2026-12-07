@@ -4,4 +4,4 @@
 node_modules/
 /cmd/reasonrd/reasonrd
 /integration/web/testdata/ui/dist/
-/integration/web/testdata/ui/primitives/reasonr-ui.ts
+/integration/web/testdata/ui/types/

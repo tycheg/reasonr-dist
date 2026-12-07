@@ -3,7 +3,7 @@
 // the standard catalog's Tag; the model layout does not change.
 import { Tag as ATag } from "antd";
 import { useLabel } from "@tycheg/reasonr-runtime";
-import type { TagProps } from "./reasonr-ui";
+import type { TagProps } from "../types";
 
 const colors: Record<string, string> = {
   searching: "processing", offered: "gold", assigned: "blue", completed: "cyan", paid: "green",
