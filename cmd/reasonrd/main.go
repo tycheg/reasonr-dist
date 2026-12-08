@@ -7,7 +7,6 @@ import (
 	"os"
 
 	"github.com/tycheg/reasonr-engine/server"
-	_ "github.com/tycheg/reasonr-h3/native"
 	_ "github.com/tycheg/reasonr-kafka/src"
 	_ "github.com/tycheg/reasonr-mongodb/src"
 	_ "github.com/tycheg/reasonr-postgres/src"

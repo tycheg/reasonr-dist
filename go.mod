@@ -10,7 +10,6 @@ require (
 	github.com/tycheg/reasonr-compiler v0.7.2
 	github.com/tycheg/reasonr-engine v0.7.2
 	github.com/tycheg/reasonr-engine/port v0.7.1
-	github.com/tycheg/reasonr-h3 v0.7.1
 	github.com/tycheg/reasonr-kafka v0.7.1
 	github.com/tycheg/reasonr-mongodb v0.7.1
 	github.com/tycheg/reasonr-postgres v0.7.1
@@ -29,7 +28,6 @@ require (
 	github.com/jackc/puddle/v2 v2.2.4 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/pierrec/lz4/v4 v4.1.31 // indirect
-	github.com/uber/h3-go/v4 v4.6.0 // indirect
 	github.com/xdg-go/scram v1.4.0 // indirect
 	github.com/xdg-go/stringprep v1.0.5 // indirect
 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect

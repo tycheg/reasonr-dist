@@ -38,8 +38,6 @@ github.com/tycheg/reasonr-engine v0.7.2 h1:n0qqwoumLsRm+TzIXAJokyASB2PMc1h7sK99b
 github.com/tycheg/reasonr-engine v0.7.2/go.mod h1:sg2uhDRhMPhQXowETjfPzzEaIUAz1lAnfLAVXDZzukI=
 github.com/tycheg/reasonr-engine/port v0.7.1 h1:JHlaekChjm7Orb0i4ffhwKsoUBYKPPxPR+v/+b3ZhT8=
 github.com/tycheg/reasonr-engine/port v0.7.1/go.mod h1:LbU8trZFkH6F0m/zZBUgUDNO6j1eSypL4MdGeE+WNLQ=
-github.com/tycheg/reasonr-h3 v0.7.1 h1:q46QvenOi6we+cIsdjLfg4O1rXUXat/qvP642d25/yM=
-github.com/tycheg/reasonr-h3 v0.7.1/go.mod h1:Z1ZB52GPI/sCLek5vMALDTpR3yicXunFCY3cazyhODQ=
 github.com/tycheg/reasonr-kafka v0.7.1 h1:xeNXaR5W0+ENoMWC5VMqRsNl5mavIAqVdJM+Pjmr7ms=
 github.com/tycheg/reasonr-kafka v0.7.1/go.mod h1:YW/CbUgZhEos27cD7i8o0AWkPdboNoOWVkU2faBVlqw=
 github.com/tycheg/reasonr-mongodb v0.7.1 h1:rUMnqfClGjZkirvzK07loXSqB82hEVWCi7v9gM6Ww84=
@@ -54,8 +52,6 @@ github.com/tycheg/reasonr-web/bundle v0.7.2 h1:gRpE7mhR2mzdNlqyVtpVuyu9x/B6KSWE1
 github.com/tycheg/reasonr-web/bundle v0.7.2/go.mod h1:qz0B/5IVhptUaDXmK+LbMelzFbW65J4jDLBU4AIOYr8=
 github.com/tycheg/reasonr-web/driver v0.7.2 h1:fviBqStlQlFxxk0jnmwEgIBLrsViBURkUwoJCbGxhac=
 github.com/tycheg/reasonr-web/driver v0.7.2/go.mod h1:cf8kNFTMNEWivwdWSUiPwvVldku9qEyKfskzqOiKe50=
-github.com/uber/h3-go/v4 v4.6.0 h1:dO08jqwLKtcAQdlGoPrCwyGxrcJaSXq7R/my5q3obTo=
-github.com/uber/h3-go/v4 v4.6.0/go.mod h1:19vfSV5HQsnRZev7V0SPmTkVSZErL7/io8M/nx+++30=
 github.com/xdg-go/scram v1.4.0 h1:3/wY9vMc786lAsuowR1CGxl0oVQDUWnCliDnWKhiZJs=
 github.com/xdg-go/scram v1.4.0/go.mod h1:rWC+ac5XyfRhG8rI7Css3P9K+/sjzldRjM9PI7VPlNM=
 github.com/xdg-go/stringprep v1.0.5 h1:Rgri1XSzcg780jOCTQNt/SwPb1ALPZe68IUWLhZec4E=

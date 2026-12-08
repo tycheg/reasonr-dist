@@ -17,4 +17,3 @@ plugins:
   - github.com/tycheg/reasonr-vault/src v0.3.0
   - github.com/tycheg/reasonr-web/bundle/src v0.5.0
   - github.com/tycheg/reasonr-web/driver/src v0.5.0
-  - github.com/tycheg/reasonr-h3/native v0.1.0
