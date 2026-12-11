@@ -47,6 +47,6 @@ telemetry:
 
 crypto:                          # personal data (personal in the model)
   kms: { type: local, key_env: REASONR_MASTER_KEY } # the master key: 32 bytes, base64; vault in production
-  forget_log: audit              # who was forgotten: reasonrd pii replay after restoring from a backup
+  forget_log: audit              # who was forgotten: reasonrd sensitive replay after restoring from a backup
 
 limits: { retries: 16, consistency_wait: 2s, idempotency_ttl: 24h }

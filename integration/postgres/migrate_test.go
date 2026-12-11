@@ -151,13 +151,13 @@ const clientV1 = `role admin
 
 actor Item
   id string
-  @personal code string?
+  @sensitive code string?
   qty int
 
-  command(admin) Put(@personal itemCode string, itemQty int)
+  command(admin) Put(@sensitive itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 
-  event put(@personal itemCode string?, itemQty int)
+  event put(@sensitive itemCode string?, itemQty int)
     code = itemCode
     qty = itemQty
 `
@@ -166,16 +166,16 @@ const clientV2 = `role admin
 
 actor Item
   id string
-  @personal code string?
+  @sensitive code string?
   qty int
 
   @unique(codeTaken)
   index byCode(code)
 
-  command(admin) Put(@personal itemCode string, itemQty int)
+  command(admin) Put(@sensitive itemCode string, itemQty int)
     put(itemCode: itemCode, itemQty: itemQty)
 
-  event put(@personal itemCode string?, itemQty int)
+  event put(@sensitive itemCode string?, itemQty int)
     code = itemCode
     qty = itemQty
 
@@ -243,7 +243,7 @@ func codeVersion(t *testing.T, field, name string, personal bool) *reasonr.Model
 	src = strings.ReplaceAll(src, "NAME", name)
 	p, f := "", ""
 	if personal {
-		p, f = "@personal", forgetCmd
+		p, f = "@sensitive", forgetCmd
 	}
 	src = strings.ReplaceAll(strings.ReplaceAll(src, "PERSONAL", p), "FORGET", f)
 	return compile(t, src)
@@ -294,7 +294,7 @@ func TestMigrationsPersonal(t *testing.T) {
 
 	// The field became personal: the values are encrypted, a blind column
 	// replaces the plain one, search and uniqueness use it.
-	v2 := codeVersion(t, "@personal code string?", "code", true)
+	v2 := codeVersion(t, "@sensitive code string?", "code", true)
 	s2, k2 := itemStore(t, pool, v2)
 	if got := query("select count(*)::text from e_item where state::text like '%-1%' or sealed is null"); got != "0" {
 		t.Errorf("plain text after encryption: %s rows", got)
@@ -323,7 +323,7 @@ func TestMigrationsPersonal(t *testing.T) {
 
 	// The field is renamed: the ciphertext under the previous name is read
 	// and re-encrypted under the new one.
-	v3 := codeVersion(t, "@personal @was(code) sku string?", "sku", true)
+	v3 := codeVersion(t, "@sensitive @was(code) sku string?", "sku", true)
 	s3, _ := itemStore(t, pool, v3)
 	if load(s3, v3, "b", "sku") != "B-1" {
 		t.Error("the value after the rename")
