@@ -18,19 +18,19 @@ const piiModel = `role admin
 
 actor Person
   id uuid
-  @personal phone string?
+  @sensitive phone string?
 
   @unique(phoneTaken)
   index byPhone(phone)
 
-  command(admin) Register(@personal newPhone string)
+  command(admin) Register(@sensitive newPhone string)
     registered(newPhone: newPhone)
 
   command(admin) Forget()
     forget(id)
     forgotten()
 
-  event registered(@personal newPhone string?)
+  event registered(@sensitive newPhone string?)
     phone = newPhone
 
   event forgotten()
@@ -39,7 +39,7 @@ actor Person
 `
 
 // TestPIIReplay: the main database is restored from a backup made before a
-// forget — reasonrd pii replay by the forget journal in a separate database
+// forget — reasonrd sensitive replay by the forget journal in a separate database
 // destroys the key of the forgotten one again and frees their number (RFC §20.3).
 func TestPIIReplay(t *testing.T) {
 	cfg, mainDSN := pgSetup(t, "  default: {}")
@@ -129,9 +129,9 @@ func TestPIIReplay(t *testing.T) {
 		t.Fatal("a backup without the key of the forgotten one: the restore is not reproduced")
 	}
 	var log kindtest.Buffer
-	args := []string{"pii", "replay", "--config", cfg, "--model", model, "--since", backupAt.Format(time.RFC3339Nano)}
+	args := []string{"sensitive", "replay", "--config", cfg, "--model", model, "--since", backupAt.Format(time.RFC3339Nano)}
 	if code := reasonrd.Run(ctx, args, os.Stdout, &log); code != 0 {
-		t.Fatalf("pii replay: %d\n%s", code, log.String())
+		t.Fatalf("sensitive replay: %d\n%s", code, log.String())
 	}
 	if alive(p1) || !alive(p2) {
 		t.Errorf("after replay: the key of the forgotten one is alive %v, the key of the other is alive %v", alive(p1), alive(p2))
@@ -144,12 +144,12 @@ func TestPIIReplay(t *testing.T) {
 	if code, body := register(base, p4, phone2); code != 422 || !strings.Contains(body, "phoneTaken") {
 		t.Errorf("the number of the other one is freed: %d %s", code, body)
 	}
-	if code := reasonrd.Run(ctx, []string{"pii", "replay", "--config", cfg, "--model", model}, os.Stdout, &log); code != 2 {
+	if code := reasonrd.Run(ctx, []string{"sensitive", "replay", "--config", cfg, "--model", model}, os.Stdout, &log); code != 2 {
 		t.Errorf("replay without --since: %d", code)
 	}
 }
 
-// TestPIIRotate: reasonrd pii rotate --from rewraps the tenant keys with a
+// TestPIIRotate: reasonrd sensitive rotate --from rewraps the tenant keys with a
 // new master key: a server with it works with the previous data, one with
 // the previous key no longer does.
 func TestPIIRotate(t *testing.T) {
@@ -181,8 +181,8 @@ func TestPIIRotate(t *testing.T) {
 		t.Fatalf("the new master key before the rotation: %d", code)
 	}
 	var log kindtest.Buffer
-	if code := reasonrd.Run(context.Background(), []string{"pii", "rotate", "--config", newCfg, "--from", oldCfg, "--model", model}, os.Stdout, &log); code != 0 {
-		t.Fatalf("pii rotate: %d\n%s", code, log.String())
+	if code := reasonrd.Run(context.Background(), []string{"sensitive", "rotate", "--config", newCfg, "--from", oldCfg, "--model", model}, os.Stdout, &log); code != 0 {
+		t.Fatalf("sensitive rotate: %d\n%s", code, log.String())
 	}
 	if code := register(newCfg, "00000000-0000-4000-8000-0000000000f2", "+79990000002"); code != 200 {
 		t.Errorf("the new master key after the rotation: %d", code)
